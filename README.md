@@ -6,25 +6,33 @@
 
 把 PDF 或 Word 导入简序，核对经历、选个版式，再下载成图片、PDF 或可编辑的 Word。整个流程可以在自己的电脑上完成，无需注册，也可以跳过 AI。
 
-[本次更新](#本次更新) · [查看成品](#工作台与成品) · [本地运行](#启动) · [AI 使用指南](docs/ai-guide.md)
+[看全部风格样张](#11-款简历风格) · [查看成品](#工作台与成品) · [本地运行](#启动) · [AI 使用指南](docs/ai-guide.md)
 
 [![简序首页：你的经历，值得被更好地看见](docs/home/hero.jpg)](#启动)
 
-## 本次更新
+## 11 款简历风格
 
-这次加了 **5 款简历风格**和一种新的排版方式。点图看大图，样张里的经历都是虚构的。
+点图片看原尺寸。前两行是这次更新的五款风格和成果卡片，后两行是六款经典风格。样张使用虚构简历。
 
-- **人物周刊**用大号宋体显示姓名，配上短红线。第二页起，页眉缩小，把空间留给经历。
-- **成果卡片**把每段经历和它的成果放在一起，让人一眼找到你做成了什么。
+| 人物周刊 | 藏蓝弧光 | 黑白公文 |
+| --- | --- | --- |
+| <a href="product/public/examples/profile-weekly.png"><img src="product/public/examples/profile-weekly.png" width="220" alt="人物周刊简历样张"></a><br>大号宋体姓名，栏目用短红线 | <a href="product/public/examples/navy-arc.png"><img src="product/public/examples/navy-arc.png" width="220" alt="藏蓝弧光简历样张"></a><br>深蓝弧形页头 | <a href="product/public/examples/ink-brief.png"><img src="product/public/examples/ink-brief.png" width="220" alt="黑白公文简历样张"></a><br>宋体标题，双线页眉 |
 
-| 人物周刊 | 成果卡片 |
-| --- | --- |
-| <a href="product/public/examples/profile-weekly.png"><img src="product/public/examples/profile-weekly.png" width="300" alt="人物周刊虚构简历样张，宋体姓名和朱红栏目短线"></a> | <a href="product/public/examples/results-cards.png"><img src="product/public/examples/results-cards.png" width="300" alt="成果卡片虚构简历样张，将经历和成果分卡展示"></a> |
+| 青瓷索引 | 酒红简报 | 成果卡片（排版预设） |
+| --- | --- | --- |
+| <a href="product/public/examples/celadon-index.png"><img src="product/public/examples/celadon-index.png" width="220" alt="青瓷索引简历样张"></a><br>青绿色方块标出栏目 | <a href="product/public/examples/wine-report.png"><img src="product/public/examples/wine-report.png" width="220" alt="酒红简报简历样张"></a><br>酒红页头，浅色栏目带 | <a href="product/public/examples/results-cards.png"><img src="product/public/examples/results-cards.png" width="220" alt="成果卡片（排版预设）简历样张"></a><br>把一段经历和它的成果放在一起 |
 
-- **新风格**：现在一共有 11 款。在第三步点「视觉风格 → 新增」，就能看到藏蓝弧光、黑白公文、青瓷索引、酒红简报和人物周刊。
-- **成果卡片**：在第三步点「排版」，找到「社招预设」，看过样张就能应用。
+| 编辑式杂志 | 法式编辑 | 几何极简 |
+| --- | --- | --- |
+| <a href="product/public/examples/editorial.png"><img src="product/public/examples/editorial.png" width="220" alt="编辑式杂志简历样张"></a><br>深绿配宋体标题 | <a href="product/public/examples/atelier.png"><img src="product/public/examples/atelier.png" width="220" alt="法式编辑简历样张"></a><br>暖金色搭配衬线字 | <a href="product/public/examples/grid.png"><img src="product/public/examples/grid.png" width="220" alt="几何极简简历样张"></a><br>蓝灰配色，字形简洁 |
 
-[查看更新提交](https://github.com/LINKGO123/jianxu-public/commit/09a3a2ef0a6ff1f6b882c3befb632c193c7af7e1)
+| 北欧极简 | 开发者 | 东京现代主义 |
+| --- | --- | --- |
+| <a href="product/public/examples/nordic.png"><img src="product/public/examples/nordic.png" width="220" alt="北欧极简简历样张"></a><br>青灰配色，版面清爽 | <a href="product/public/examples/developer.png"><img src="product/public/examples/developer.png" width="220" alt="开发者简历样张"></a><br>墨绿配等宽字 | <a href="product/public/examples/tokyo.png"><img src="product/public/examples/tokyo.png" width="220" alt="东京现代主义简历样张"></a><br>朱红点缀，标题醒目 |
+
+想试在自己的简历上？在第三步「排版与形象」点「视觉风格」。找成果卡片时，点「排版 → 社招预设」。
+
+[查看本次更新](https://github.com/LINKGO123/jianxu-public/commit/09a3a2ef0a6ff1f6b882c3befb632c193c7af7e1)
 
 ## 首页导览
 
