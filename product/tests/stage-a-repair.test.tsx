@@ -22,9 +22,9 @@ test('A-DEF-02: actual sample dialog SSR has a heading reference, close control 
     const html=renderToStaticMarkup(<SampleDialog styleId="nordic" trigger={null} close={()=>{}}/>);
     assert.match(html,/<dialog[^>]*aria-labelledby="sample-dialog-title"/);assert.match(html,/<h2 id="sample-dialog-title">北欧极简/);assert.match(html,/aria-label="关闭示例"/);assert.match(html,/alt="完整简历风格参考"/);
 });
-test('ED02 replaces prototype fan: six static choices, selected text, descriptions and sample entry',()=>{
+test('ED02 replaces prototype fan: eleven visible choices, selected text, descriptions and sample entry',()=>{
  const html=renderToStaticMarkup(<StyleGallery selected="tokyo" select={()=>{}} openSample={()=>{}} disabled={false}/>);
- assert.equal((html.match(/aria-pressed=/g)??[]).length,6);assert.match(html,/东京现代主义 · 已选/);assert.ok(html.includes(styleDescriptions[5]));assert.match(html,/查看高清示例/);assert.doesNotMatch(html,/切换为网格|切换为扇形|transform:/);
+ assert.equal((html.match(/aria-label="选择[^"]+风格"/g)??[]).length,11);assert.match(html,/东京现代主义 · 已选/);assert.ok(html.includes(styleDescriptions[5]));assert.match(html,/查看高清示例/);assert.doesNotMatch(html,/切换为网格|切换为扇形|transform:/);
 });
 test('A-GAP-03: shared reorder validates source/target and keeps hidden facts; path and hidden hints use live data',()=>{
     const doc=emptyDocument();doc.sections.find(s=>s.id==='education')!.text='FICTIONAL_EDUCATION';doc.sections.find(s=>s.id==='work')!.text='FICTIONAL_HIDDEN';doc.presentation.reading.hidden=['work'];doc.presentation.reading.emphasis='education';

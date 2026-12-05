@@ -3,8 +3,8 @@ import { z } from 'zod';
 import Reading from './reading-model.js';
 import Yearbook from './yearbook-model.js';
 import {toolManifestSchema} from './mcp.js';
-export const styles = ['editorial', 'atelier', 'grid', 'nordic', 'developer', 'tokyo'] as const;
-export const styleNames = ['编辑式杂志', '法式编辑', '几何极简', '北欧极简', '开发者', '东京现代主义'];
+export const styles = ['editorial', 'atelier', 'grid', 'nordic', 'developer', 'tokyo', 'navy-arc', 'ink-brief', 'celadon-index', 'wine-report', 'profile-weekly'] as const;
+export const styleNames = ['编辑式杂志', '法式编辑', '几何极简', '北欧极简', '开发者', '东京现代主义', '藏蓝弧光', '黑白公文', '青瓷索引', '酒红简报', '人物周刊'];
 export const layouts = ['single', 'sidebar-left', 'sidebar-right', 'table'] as const;
 export const layoutNames = ['单栏标准', '左侧信息栏', '右侧信息栏', '表格网格'];
 export const sectionIds = ['summary', 'work', 'project', 'education', 'internship', 'campus', 'skills', 'certificates', 'unknown'] as const;
@@ -42,10 +42,11 @@ export const documentSchema = z.object({
     sections: z.array(sectionSchema).length(9),
     sourceText: text, sourceLocations: z.array(z.object({ref:z.string().max(200),start:z.number().int().nonnegative(),end:z.number().int().nonnegative()}).strict()).max(20000).optional(), uncertainties: z.array(z.string().max(500)).max(100),
     presentation: z.object({ styleId: z.enum(styles), layoutId: z.enum(layouts), density: z.enum(['comfortable','compact']).default('comfortable'), reading: readingSchema,
+        preset:z.literal('results-cards').optional(),
         typography:z.object({family:z.enum(['theme','sans','serif','mono']).optional(),name:z.number().min(20).max(32).optional(),section:z.number().min(12).max(18).optional(),experience:z.number().min(10.5).max(15).optional(),body:z.number().min(10).max(13).optional(),auxiliary:z.number().min(8.5).max(11).optional()}).strict().optional(),
         spacing:z.object({line:z.number().min(1.3).max(2).optional(),paragraph:z.number().min(0).max(18).optional(),module:z.number().min(8).max(30).optional(),margin:z.number().min(12).max(25).optional(),groups:z.object({company:z.number().min(0).max(24).optional(),role:z.number().min(0).max(24).optional(),project:z.number().min(0).max(24).optional(),bullet:z.number().min(0).max(24).optional(),note:z.number().min(0).max(24).optional(),body:z.number().min(0).max(24).optional()}).strict().optional()}).strict().optional(),
         sidebarSections:z.array(z.enum(['summary','skills','certificates'])).max(3).refine(ids=>new Set(ids).size===ids.length,'侧栏栏目重复').optional(),
-        photo:z.object({visible:z.boolean(),position:z.enum(['top-left','top-right','sidebar']),size:z.number().min(48).max(84),shape:z.enum(['square','circle','portrait','contain'])}).strict().optional(),
+        photo:z.object({visible:z.boolean(),position:z.enum(['top-left','top-right','top-center','sidebar']),size:z.number().min(48).max(84),shape:z.enum(['square','circle','portrait','contain'])}).strict().optional(),
         headings:z.object({icons:z.boolean(),line:z.enum(['none','thin','strong'])}).strict().optional()
     }).strict(),
     portrait: z.object({ originalAssetId: z.string().uuid().nullable(), appliedAssetId: z.string().uuid().nullable(),
@@ -54,6 +55,8 @@ export const documentSchema = z.object({
 }).strict().superRefine((doc, ctx) => {
     if (new Set(doc.sections.map(s => s.id)).size !== 9)
         ctx.addIssue({ code: 'custom', message: '栏目 ID 重复' });
+    if(doc.presentation.preset==='results-cards'&&doc.presentation.layoutId!=='single')
+        ctx.addIssue({code:'custom',path:['presentation','preset'],message:'成果卡片使用单栏布局'});
     let sourceCursor=0;
     for(const location of doc.sourceLocations??[]){
         if(location.start!==sourceCursor||location.end<location.start||location.end>doc.sourceText.length)ctx.addIssue({code:'custom',message:'原文位置无效'});

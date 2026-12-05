@@ -136,7 +136,7 @@ export function checkExtracted(lines:Extracted['lines']):Extracted {
 }
 const headings:Record<string,SectionId>={职业概述:'summary',个人优势:'summary',个人简介:'summary',工作经历:'work',项目经历:'project',关键项目成果:'project',教育背景:'education',教育经历:'education',实习经历:'internship',在校经历:'campus',专业技能:'skills',技能:'skills',技能证书:'skills',证书与荣誉:'certificates',资格证书:'certificates',证书:'certificates'};
 export function buildDraft(extracted:Extracted,current:ResumeDocument):ResumeDocument {
-    const next=emptyDocument();next.id=current.id;next.revision=current.revision+1;next.presentation.styleId=current.presentation.styleId;next.presentation.layoutId=current.presentation.layoutId;next.presentation.density=current.presentation.density;next.sourceText=extracted.text;
+    const next=emptyDocument();next.id=current.id;next.revision=current.revision+1;next.presentation.styleId=current.presentation.styleId;next.presentation.layoutId=current.presentation.layoutId;next.presentation.density=current.presentation.density;if(current.presentation.preset)next.presentation.preset=current.presentation.preset;next.sourceText=extracted.text;
     let sourceCursor=0;next.sourceLocations=extracted.lines.map(line=>{const location={ref:line.ref,start:sourceCursor,end:sourceCursor+line.text.length};sourceCursor=location.end+1;return location;});
     const header=extracted.lines.slice(0,12).map(line=>line.text.trim()).filter(Boolean),phone=/^(?:\+?86[- ]?)?(1[3-9]\d{9})$/,email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const first=header[['简历','个人简历','基本信息','个人信息'].includes(header[0])?1:0]??'';
